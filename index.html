@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Manager Pro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-main: #060913;
+            --bg-card: rgba(13, 20, 38, 0.45);
+            --bg-card-hover: rgba(13, 20, 38, 0.65);
+            --border-card: rgba(255, 255, 255, 0.06);
+            --border-card-hover: rgba(255, 255, 255, 0.12);
+            --text-primary: #F3F4F6;
+            --text-secondary: #9CA3AF;
+            --text-muted: #6B7280;
+            
+            --primary: #3B82F6;
+            --primary-glow: rgba(59, 130, 246, 0.4);
+            --accent-purple: #A855F7;
+            --accent-cyan: #06B6D4;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(6, 182, 212, 0.08) 0%, transparent 50%);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Header Layout */
+        header {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-card);
+            border-radius: 20px;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .brand-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .brand-logo {
+            background: linear-gradient(135deg, #06B6D4, #A855F7);
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFF;
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+        }
+
+        .brand-logo svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .brand-title h1 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, #FFF, #E5E7EB);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-title p {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        /* Card styles */
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-card);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--border-card-hover);
+        }
+
+        .card-header {
+            background: transparent;
+            border-bottom: 1px solid var(--border-card);
+            padding: 1.25rem 1.5rem;
+            font-weight: 700;
+            color: #FFF;
+        }
+
+        /* Inputs & Form Controls */
+        .form-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+
+        .form-control, .form-select {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-card);
+            color: #FFF !important;
+            border-radius: 10px;
+            padding: 0.6rem 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-glow);
+            outline: none;
+        }
+
+        .form-control::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.6rem 1.2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2563EB, #1D4ED8);
+            color: #FFF;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #3B82F6, #2563EB);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #EF4444, #DC2626);
+            color: #FFF;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+            border: none;
+        }
+
+        .btn-danger:hover {
+            background: linear-gradient(135deg, #F87171, #EF4444);
+            box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, #06B6D4, #0891B2);
+            color: #FFF;
+            box-shadow: 0 4px 12px rgba(6, 182, 212, 0.25);
+            border: none;
+        }
+
+        .btn-info:hover {
+            background: linear-gradient(135deg, #22D3EE, #06B6D4);
+            box-shadow: 0 6px 16px rgba(6, 182, 212, 0.4);
+            transform: translateY(-1px);
+            color: #FFF;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #10B981, #059669);
+            color: #FFF;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+            border: none;
+        }
+
+        .btn-success:hover {
+            background: linear-gradient(135deg, #34D399, #10B981);
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+            transform: translateY(-1px);
+            color: #FFF;
+        }
+
+        .btn-outline-primary {
+            background: rgba(59, 130, 246, 0.05);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            color: #60A5FA;
+        }
+
+        .btn-outline-primary:hover {
+            background: rgba(59, 130, 246, 0.15);
+            border-color: rgba(59, 130, 246, 0.4);
+            color: #FFF;
+        }
+
+        /* Switch toggles */
+        .form-check-input {
+            background-color: rgba(255, 255, 255, 0.08);
+            border-color: var(--border-card);
+            cursor: pointer;
+        }
+
+        .form-check-input:checked {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* Progress bars */
+        .progress {
+            background: rgba(255, 255, 255, 0.05);
+            height: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #3B82F6, #06B6D4);
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+            border-radius: 6px;
+        }
+
+        .progress-bar.bg-warning {
+            background: linear-gradient(90deg, #F59E0B, #D97706) !important;
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+        }
+
+        .progress-bar.bg-success {
+            background: linear-gradient(90deg, #10B981, #059669) !important;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+        }
+
+        /* Lists & Items */
+        .list-group-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-card);
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            border-radius: 12px !important;
+            padding: 1rem 1.25rem;
+            transition: all 0.2s ease;
+        }
+
+        .list-group-item:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: var(--border-card-hover);
+        }
+
+        .list-group-item-danger {
+            background: rgba(239, 68, 68, 0.05) !important;
+            border-color: rgba(239, 68, 68, 0.15) !important;
+            color: #F87171 !important;
+        }
+
+        .file-icon {
+            font-size: 1.35rem;
+            margin-right: 0.75rem;
+        }
+
+        /* Nested content for uncompressed folders */
+        .folder-content-container {
+            border-left: 2px dashed rgba(6, 182, 212, 0.3) !important;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 0 12px 12px 0;
+            padding: 0.75rem 1rem;
+            margin-top: 0.75rem;
+        }
+
+        .folder-content-container .list-group-item.bg-light {
+            background: rgba(255, 255, 255, 0.01) !important;
+            border-color: rgba(255, 255, 255, 0.03) !important;
+            color: var(--text-secondary) !important;
+        }
+
+        .folder-content-container .list-group-item.bg-light:hover {
+            background: rgba(255, 255, 255, 0.03) !important;
+        }
+
+        /* Floating Alerts */
+        .alert {
+            background: rgba(13, 20, 38, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-card);
+            color: var(--text-primary);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .alert-success {
+            border-color: rgba(16, 185, 129, 0.3);
+            color: #34D399;
+        }
+
+        .alert-danger {
+            border-color: rgba(239, 68, 68, 0.3);
+            color: #F87171;
+        }
+
+        .alert-warning {
+            border-color: rgba(245, 158, 11, 0.3);
+            color: #FBBF24;
+        }
+
+        .alert-info {
+            border-color: rgba(59, 130, 246, 0.3);
+            color: #60A5FA;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="mb-4">
+            <div class="brand-section">
+                <div class="brand-logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                </div>
+                <div class="brand-title">
+                    <h1>Download Manager Pro</h1>
+                    <p>Gestión de descargas en cola y descompresión automática</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Formulario de descargas -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <i class="fas fa-cloud-download-alt me-2 text-primary"></i> Nueva descarga (Soporta Cola de Archivos)
+            </div>
+            <div class="card-body p-4">
+                <form id="downloadForm">
+                    <div class="mb-4">
+                        <label for="downloadUrls" class="form-label">URLs de los archivos (una por línea)</label>
+                        <textarea class="form-control" id="downloadUrls" rows="4" required placeholder="https://ejemplo.com/archivo1.zip&#10;https://ejemplo.com/archivo2.rar" style="font-size: 10px;"></textarea>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6 mb-3">
+                            <div class="form-check form-switch mt-2">
+                                <input class="form-check-input" type="checkbox" id="uncompressAfter">
+                                <label class="form-check-label text-secondary" for="uncompressAfter">Descomprimir al finalizar (.zip, .rar, .7z)</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3" id="uncompressPasswordContainer" style="display: none;">
+                            <label for="uncompressPassword" class="form-label">Contraseña de descompresión (opcional)</label>
+                            <input type="text" class="form-control" id="uncompressPassword" placeholder="Contraseña">
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="enableCks">
+                            <label class="form-check-label text-secondary" for="enableCks">Usar Cookies</label>
+                        </div>
+                        <div id="cksContainer" style="display: none;" class="mt-2">
+                            <label for="cksInput" class="form-label">Cookies</label>
+                            <input type="text" class="form-control" id="cksInput" placeholder="nombre=valor; nombre2=valor2">
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label">Tiempo de vida en el servidor</label>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <input type="number" class="form-control expiry-value" id="expiryValue" min="0" value="5">
+                            </div>
+                            <div class="col-6">
+                                <select class="form-select expiry-unit" id="expiryUnit">
+                                    <option value="minutes">Minutos</option>
+                                    <option value="hours">Horas</option>
+                                    <option value="days" selected>Días</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100" id="downloadBtn">
+                        <i class="fas fa-download me-2"></i> Iniciar descarga de la cola
+                    </button>
+                </form>
+
+                <div id="downloadProgressContainer" class="mt-4" style="display: none;">
+                    <div class="card border-primary" style="background: rgba(0,0,0,0.2);">
+                        <div class="card-body">
+                            <h6 id="downloadTitle" class="card-title text-white font-weight-bold"></h6>
+                            <div class="d-flex justify-content-between mb-2">
+                                <small id="downloadStatus" class="text-secondary">Preparando descarga...</small>
+                                <small id="downloadSize" class="text-secondary">0 MB / 0 MB</small>
+                            </div>
+                            <div class="progress mb-2">
+                                <div id="downloadProgressBar" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%"></div>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <small id="downloadSpeed" class="text-secondary"></small>
+                                <small id="queueStatus" class="text-info font-weight-bold"></small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Listado de archivos -->
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="fas fa-file-download me-2 text-primary"></i> Archivos descargados</span>
+                <button id="refreshBtn" class="btn btn-sm btn-outline-primary py-1 px-3">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+            </div>
+            <div class="card-body p-4">
+                <div id="downloadsList">
+                    <div class="alert alert-info mb-0">
+                        <i class="fas fa-info-circle me-2"></i> Cargando lista de archivos...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+    $(document).ready(function() {
+        // Variables de estado
+        let progressInterval;
+        let currentDownload = null;
+        let isDownloading = false;
+
+        // Variables de la cola de descargas
+        let downloadQueue = [];
+        let currentQueueIndex = 0;
+        let queueCookies = '';
+        let queueExpiryValue = 5;
+        let queueExpiryUnit = 'days';
+        let queueUncompress = false;
+        let queuePassword = '';
+
+        // Variables para la cola de descompresión posterior
+        let downloadedFiles = [];
+        let uncompressQueue = [];
+        let uncompressIndex = 0;
+
+        // Sincronización inicial del estado de los checkboxes (evita problemas de autocompletado del navegador al recargar)
+        function toggleCookiesInput() {
+            if ($('#enableCks').is(':checked')) {
+                $('#cksContainer').show();
+            } else {
+                $('#cksContainer').hide();
+            }
+        }
+
+        function toggleUncompressInput() {
+            if ($('#uncompressAfter').is(':checked')) {
+                $('#uncompressPasswordContainer').show();
+            } else {
+                $('#uncompressPasswordContainer').hide();
+            }
+        }
+
+        // Ejecutar al cargar la página
+        toggleCookiesInput();
+        toggleUncompressInput();
+
+        // Enlazar eventos de cambio para los switches
+        $('#enableCks').on('change', toggleCookiesInput);
+        $('#uncompressAfter').on('change', toggleUncompressInput);
+
+        // Cargar archivos al iniciar
+        loadDownloads();
+
+        // Manejar envío del formulario
+        $('#downloadForm').submit(function(e) {
+            e.preventDefault();
+            
+            if (isDownloading) {
+                // Si ya está descargando, cancelar descargas y detener cola
+                cancelDownload();
+                return;
+            }
+            
+            const urlsText = $('#downloadUrls').val().trim();
+            if (!urlsText) {
+                showAlert('Por favor ingresa al menos una URL válida', 'danger');
+                return;
+            }
+
+            // Dividir URLs y limpiar
+            downloadQueue = urlsText.split('\n')
+                                    .map(url => url.trim())
+                                    .filter(url => url.length > 0);
+
+            if (downloadQueue.length === 0) {
+                showAlert('Por favor ingresa al menos una URL válida', 'danger');
+                return;
+            }
+
+            queueCookies = $('#enableCks').is(':checked') ? $('#cksInput').val().trim() : '';
+            queueExpiryValue = $('#expiryValue').val();
+            queueExpiryUnit = $('#expiryUnit').val();
+            queueUncompress = $('#uncompressAfter').is(':checked');
+            queuePassword = queueUncompress ? $('#uncompressPassword').val().trim() : '';
+            
+            currentQueueIndex = 0;
+            isDownloading = true;
+            
+            // Inicializar colas de descompresión
+            downloadedFiles = [];
+            uncompressQueue = [];
+            uncompressIndex = 0;
+            
+            // Cambiar el botón a estado "Cancelar todo"
+            $('#downloadBtn').html('<i class="fas fa-times-circle me-2"></i> Cancelar descargas')
+                .removeClass('btn-primary')
+                .addClass('btn-danger');
+
+            processNextQueueItem();
+        });
+
+        // Refrescar lista
+        $('#refreshBtn').click(function() {
+            $(this).find('i').addClass('fa-spin');
+            loadDownloads();
+            setTimeout(() => {
+                $(this).find('i').removeClass('fa-spin');
+            }, 1000);
+        });
+
+        // Eliminar archivo
+        $(document).on('click', '.delete-btn', function() {
+            const filename = $(this).data('filename');
+            if (confirm(`¿Eliminar ${filename}?`)) {
+                deleteFile(filename);
+            }
+        });
+
+        // Toggle para expandir/colapsar carpetas (usando index numérico para selectores estables)
+        $(document).on('click', '.toggle-folder-btn', function() {
+            const index = $(this).data('folderindex');
+            const foldername = $(this).data('foldername');
+            const decodedFolder = decodeURIComponent(foldername);
+            const container = $(`#folder-content-${index}`);
+            
+            if (container.is(':visible')) {
+                container.slideUp();
+                $(this).html('<i class="fas fa-folder-open"></i>');
+            } else {
+                container.slideDown();
+                $(this).html('<i class="fas fa-folder"></i>');
+                
+                // Cargar archivos de la carpeta
+                $.get('procesos.php?action=get_folder_files&folder=' + foldername, function(response) {
+                    if (response.success) {
+                        if (response.files.length === 0) {
+                            container.html('<div class="text-muted small py-1"><i class="fas fa-info-circle me-2"></i>Carpeta vacía</div>');
+                            return;
+                        }
+                        
+                        let subHtml = '<div class="list-group list-group-flush mt-2">';
+                        response.files.forEach(subFile => {
+                            const subIcon = subFile.is_dir ? 'fas fa-folder text-warning' : getFileIconClass(subFile.filename);
+                            // Construir URL de descarga usando la ruta relativa segura de la subcarpeta
+                            const fileUrl = 'File/' + subFile.rel_path.split('/').map(segment => encodeURIComponent(segment)).join('/');
+                            
+                            let downloadBtn = '';
+                            if (!subFile.is_dir) {
+                                downloadBtn = '<a href="' + fileUrl + '" class="btn btn-sm btn-success py-0 px-2" download title="Descargar">' +
+                                              '<i class="fas fa-download" style="font-size: 0.75rem;"></i>' +
+                                              '</a>';
+                            }
+
+                            subHtml += `
+                            <div class="list-group-item d-flex justify-content-between align-items-center py-2 bg-light border-0" style="font-size: 0.9rem;">
+                                <div class="d-flex align-items-center text-secondary">
+                                    <i class="${subIcon} me-2" style="font-size: 1rem;"></i>
+                                    <span>${subFile.filename}</span>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <span class="badge bg-secondary rounded-pill me-2" style="font-size: 0.75rem;">${formatSize(subFile.size)}</span>
+                                    ${downloadBtn}
+                                </div>
+                            </div>`;
+                        });
+                        subHtml += '</div>';
+                        container.html(subHtml);
+                    } else {
+                        container.html(`<div class="text-danger small py-1"><i class="fas fa-exclamation-circle me-2"></i>${response.message || 'Error al cargar'}</div>`);
+                    }
+                }).fail(function() {
+                    container.html('<div class="text-danger small py-1"><i class="fas fa-exclamation-circle me-2"></i>Error de red</div>');
+                });
+            }
+        });
+
+        // Eliminar el primer enlace del textarea en tiempo real
+        function removeFirstUrlFromTextarea() {
+            const urlsText = $('#downloadUrls').val().trim();
+            if (!urlsText) return;
+            
+            const lines = urlsText.split('\n');
+            lines.shift(); // Quitar la primera línea
+            $('#downloadUrls').val(lines.join('\n'));
+        }
+
+        // Procesar siguiente elemento de la cola de descargas
+        function processNextQueueItem() {
+            if (!isDownloading) return;
+
+            // Si ya descargamos todas las URLs
+            if (currentQueueIndex >= downloadQueue.length) {
+                // Iniciar fase de descompresión si está seleccionada
+                if (queueUncompress && downloadedFiles.length > 0) {
+                    startUncompressQueue();
+                } else {
+                    finishAll();
+                }
+                return;
+            }
+
+            const url = downloadQueue[currentQueueIndex];
+            const queueProgressInfo = `(Cola: ${currentQueueIndex + 1}/${downloadQueue.length})`;
+            
+            $('#downloadProgressContainer').show();
+            $('#downloadTitle').text(`Procesando: ${url.substring(0, 50)}${url.length > 50 ? '...' : ''}`);
+            $('#downloadStatus').text('Verificando archivo remoto...');
+            $('#queueStatus').text(queueProgressInfo);
+            resetProgress();
+
+            // Verificar tamaño remoto
+            $.ajax({
+                url: 'procesos.php',
+                type: 'POST',
+                data: {
+                    action: 'check_remote_size',
+                    url: url,
+                    cookies: queueCookies
+                },
+                success: function(response) {
+                    if (response.success) {
+                        if (response.size > 0) {
+                            startDownload(url, queueCookies, queueExpiryValue, queueExpiryUnit, response.filename);
+                        } else {
+                            showAlert(`El archivo ${response.filename || 'remoto'} tiene 0 bytes y se omitirá`, 'warning');
+                            nextQueueItem();
+                        }
+                    } else {
+                        showAlert(`Error al verificar archivo remoto: ${url}`, 'danger');
+                        nextQueueItem();
+                    }
+                },
+                error: function() {
+                    showAlert(`Error al conectar para verificar: ${url}`, 'danger');
+                    nextQueueItem();
+                }
+            });
+        }
+
+        // Pasar al siguiente enlace
+        function nextQueueItem() {
+            removeFirstUrlFromTextarea();
+            currentQueueIndex++;
+            setTimeout(processNextQueueItem, 1500);
+        }
+
+        // Iniciar la descompresión masiva de los archivos descargados
+        function startUncompressQueue() {
+            const compressExtensions = ['zip', 'rar', '7z', 'tar', 'gz', 'bz2', 'xz'];
+            
+            // Filtrar archivos comprimidos
+            let targets = downloadedFiles.filter(filename => {
+                const ext = filename.split('.').pop().toLowerCase();
+                return compressExtensions.includes(ext);
+            });
+
+            // Omitir partes secundarias de archivos multipartes (.part2.rar, .part3.rar, etc.)
+            targets = targets.filter(filename => {
+                const match = filename.match(/\.part(\d+)\.rar$/i);
+                if (match) {
+                    const partNum = parseInt(match[1], 10);
+                    return partNum === 1; // Solo procesar la parte 1
+                }
+                return true;
+            });
+
+            uncompressQueue = targets;
+
+            if (uncompressQueue.length === 0) {
+                finishAll();
+                return;
+            }
+
+            uncompressIndex = 0;
+            processNextUncompressItem();
+        }
+
+        // Procesar descompresión secuencialmente
+        function processNextUncompressItem() {
+            if (!isDownloading) return; // Si el usuario canceló
+
+            if (uncompressIndex >= uncompressQueue.length) {
+                finishAll();
+                return;
+            }
+
+            const filename = uncompressQueue[uncompressIndex];
+            
+            $('#downloadTitle').text(filename);
+            $('#downloadStatus').text('Descomprimiendo archivo...');
+            $('#queueStatus').text(`(Extrayendo: ${uncompressIndex + 1}/${uncompressQueue.length})`);
+            
+            // Poner barra al 100% y de color amarillo (post-descarga)
+            $('#downloadProgressBar').css('width', '100%')
+                                  .removeClass('bg-success progress-bar-striped progress-bar-animated')
+                                  .addClass('bg-warning');
+            $('#downloadSpeed').text('');
+            $('#downloadSize').text('');
+
+            $.ajax({
+                url: 'procesos.php',
+                type: 'POST',
+                data: {
+                    action: 'uncompress',
+                    filename: filename,
+                    password: queuePassword
+                },
+                success: function(response) {
+                    if (response.success) {
+                        showAlert(response.message, 'success');
+                    } else {
+                        showAlert(`Error al descomprimir ${filename}: ${response.message}`, 'danger');
+                    }
+                    loadDownloads();
+                    uncompressIndex++;
+                    setTimeout(processNextUncompressItem, 1500);
+                },
+                error: function() {
+                    showAlert(`Error al conectar para descomprimir ${filename}`, 'danger');
+                    loadDownloads();
+                    uncompressIndex++;
+                    setTimeout(processNextUncompressItem, 1500);
+                }
+            });
+        }
+
+        // Finalización global
+        function finishAll() {
+            showAlert('Todas las descargas y descompresiones han finalizado con éxito', 'success');
+            resetDownloadState();
+            loadDownloads();
+        }
+
+        // Función para cancelar descarga
+        function cancelDownload() {
+            isDownloading = false;
+            
+            if (currentDownload) {
+                const filename = currentDownload.filename;
+                
+                $.ajax({
+                    url: 'procesos.php',
+                    type: 'POST',
+                    data: {
+                        action: 'cancel_download',
+                        filename: filename
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            showAlert(response.message, 'warning');
+                            // Esperar 1 segundo y forzar eliminación de archivos residuales
+                            $.post('procesos.php', {
+                                action: 'delete_file',
+                                filename: filename + '.download'
+                            });
+                            
+                            $.post('procesos.php', {
+                                action: 'delete_file',
+                                filename: 'download_' + filename + '.info'
+                            });
+                        } else {
+                            showAlert(response.message || 'Error al cancelar la descarga', 'danger');
+                        }
+                        resetDownloadState();
+                        loadDownloads();
+                    },
+                    error: function() {
+                        showAlert('Error de conexión al cancelar', 'danger');
+                        resetDownloadState();
+                        loadDownloads();
+                    }
+                });
+            } else {
+                resetDownloadState();
+                loadDownloads();
+            }
+        }
+
+        // Función para resetear el estado de descarga
+        function resetDownloadState() {
+            clearInterval(progressInterval);
+            isDownloading = false;
+            currentDownload = null;
+            $('#downloadProgressContainer').hide();
+            $('#downloadBtn').html('<i class="fas fa-download me-2"></i> Iniciar descarga de la cola')
+                .removeClass('btn-danger')
+                .addClass('btn-primary');
+            $('#downloadUrls').val('');
+            $('#uncompressPassword').val('');
+            $('#uncompressAfter').prop('checked', false);
+            $('#uncompressPasswordContainer').hide();
+            resetProgress();
+        }
+
+        // Función para iniciar descarga
+        function startDownload(url, cookies, expiryValue, expiryUnit, filename) {
+            $('#downloadTitle').text(filename);
+            resetProgress();
+
+            // Iniciar descarga en el servidor
+            $.ajax({
+                url: 'procesos.php',
+                type: 'POST',
+                data: {
+                    action: 'download',
+                    url: url,
+                    filename: filename,
+                    cookies: cookies,
+                    expiry_value: expiryValue,
+                    expiry_unit: expiryUnit
+                },
+                success: function(response) {
+                    if (response.success) {
+                        // Iniciar seguimiento de progreso
+                        currentDownload = {
+                            filename: filename,
+                            lastLoaded: 0,
+                            lastTime: Date.now(),
+                            totalSize: response.total_size || 0
+                        };
+                        
+                        trackProgress(filename);
+                    } else {
+                        showAlert(response.message || `Error al iniciar descarga de: ${filename}`, 'danger');
+                        nextQueueItem();
+                    }
+                },
+                error: function() {
+                    showAlert(`Error al conectar para descargar: ${filename}`, 'danger');
+                    nextQueueItem();
+                }
+            });
+        }
+
+        // Función para seguir el progreso
+        function trackProgress(filename) {
+            if (progressInterval) {
+                clearInterval(progressInterval);
+            }
+            
+            progressInterval = setInterval(function() {
+                const timestamp = new Date().getTime();
+                
+                $.get('procesos.php?action=check_progress&filename=' + encodeURIComponent(filename) + '&_=' + timestamp, function(response) {
+                    if (response.success) {
+                        updateProgressUI(
+                            response.downloaded, 
+                            response.total_size,
+                            currentDownload.lastLoaded,
+                            currentDownload.lastTime
+                        );
+
+                        currentDownload.lastLoaded = response.downloaded;
+                        currentDownload.lastTime = Date.now();
+
+                        if (response.completed) {
+                            downloadComplete();
+                        }
+                    }
+                }).fail(function() {
+                    console.error('Error al verificar progreso');
+                });
+            }, 1000);
+        }
+
+        // Actualizar la interfaz de progreso
+        function updateProgressUI(downloaded, total, lastLoaded, lastTime) {
+            const percent = total > 0 ? Math.round((downloaded / total) * 100) : 0;
+            const timeDiff = (Date.now() - lastTime) / 1000;
+            const loadedDiff = downloaded - lastLoaded;
+            const speed = timeDiff > 0 ? loadedDiff / timeDiff : 0;
+
+            $('#downloadProgressBar').css('width', percent + '%');
+            $('#downloadStatus').text(percent >= 100 ? 'Completado' : 'Descargando...');
+            $('#downloadSize').text(`${formatSize(downloaded)} / ${formatSize(total)}`);
+            
+            if (speed > 0) {
+                $('#downloadSpeed').text(`Velocidad: ${formatSpeed(speed)}`);
+            }
+        }
+
+        // Descarga completada
+        function downloadComplete() {
+            clearInterval(progressInterval);
+            $('#downloadProgressBar').removeClass('progress-bar-striped progress-bar-animated')
+                                  .addClass('bg-success');
+            $('#downloadStatus').text('Descarga completada');
+            
+            const filename = currentDownload.filename;
+            
+            // Añadir a la lista de archivos descargados con éxito
+            downloadedFiles.push(filename);
+            
+            showAlert(`Descarga completada con éxito: ${filename}`, 'success');
+            loadDownloads();
+            nextQueueItem();
+        }
+
+        // Resetear barra de progreso
+        function resetProgress() {
+            $('#downloadProgressBar').css('width', '0%')
+                .removeClass('bg-success bg-warning')
+                .addClass('progress-bar-striped progress-bar-animated');
+            $('#downloadStatus').text('Preparando descarga...');
+            $('#downloadSize').text('0 MB / 0 MB');
+            $('#downloadSpeed').text('');
+        }
+
+        // Cargar lista de descargas
+        function loadDownloads() {
+            $.get('procesos.php?action=get_files', function(response) {
+                if (response.success) {
+                    renderDownloadsList(response.files);
+                } else {
+                    $('#downloadsList').html(`
+                        <div class="alert alert-danger m-0">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            ${response.message || 'Error al cargar archivos'}
+                        </div>
+                    `);
+                }
+            }).fail(function() {
+                $('#downloadsList').html(`
+                    <div class="alert alert-danger m-0">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Error al conectar con el servidor
+                    </div>
+                `);
+            });
+        }
+
+        // Renderizar lista de archivos
+        function renderDownloadsList(files) {
+            if (files.length === 0) {
+                $('#downloadsList').html(`
+                    <div class="alert alert-info mb-0">
+                        <i class="fas fa-info-circle me-2"></i>
+                        No hay archivos descargados
+                    </div>
+                `);
+                return;
+            }
+
+            let html = '<div class="list-group">';
+            const now = new Date();
+            
+            files.forEach((file, index) => {
+                const iconClass = file.is_dir ? 'fas fa-folder text-warning' : getFileIconClass(file.filename);
+                const expires = file.expires_at ? new Date(file.expires_at) : null;
+                const isExpired = expires && now > expires;
+                const expiresText = expires ? 
+                    (isExpired ? 'Expirado' : `Expira: ${expires.toLocaleString()}`) : 
+                    'No expira';
+
+                let actionBtn = '';
+                if (!isExpired) {
+                    if (file.is_dir) {
+                        actionBtn = '<button class="btn btn-sm btn-info toggle-folder-btn me-2" data-folderindex="' + index + '" data-foldername="' + encodeURIComponent(file.filename) + '" title="Ver contenido de la carpeta">' +
+                                    '<i class="fas fa-folder-open"></i>' +
+                                    '</button>';
+                    } else {
+                        actionBtn = '<a href="File/' + encodeURIComponent(file.filename) + '" class="btn btn-sm btn-success me-2" download title="Descargar archivo">' +
+                                    '<i class="fas fa-download"></i>' +
+                                    '</a>';
+                    }
+                }
+
+                let folderContentHtml = '';
+                if (file.is_dir) {
+                    folderContentHtml = '<div id="folder-content-' + index + '" class="folder-content-container mt-2 ps-4" style="display: none; border-left: 2px dashed #4361ee;">' +
+                                        '<div class="text-muted small py-1"><i class="fas fa-spinner fa-spin me-2"></i>Cargando archivos...</div>' +
+                                        '</div>';
+                }
+
+                html += `
+                <div class="list-group-item download-item ${isExpired ? 'list-group-item-danger' : ''}">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center">
+                            <i class="${iconClass} file-icon"></i>
+                            <div>
+                                <div class="font-weight-bold text-white">${file.filename}</div>
+                                <small class="text-secondary" style="font-size: 0.75rem;">${expiresText}</small>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <span class="badge ${isExpired ? 'expired-badge' : 'bg-primary'} rounded-pill me-3" style="font-size: 0.8rem;">${formatSize(file.size)}</span>
+                            ${actionBtn}
+                            <button class="btn btn-sm btn-danger delete-btn" data-filename="${file.filename}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    ${folderContentHtml}
+                </div>`;
+            });
+
+            html += '</div>';
+            $('#downloadsList').html(html);
+        }
+
+        // Eliminar archivo
+        function deleteFile(filename) {
+            $.post('procesos.php', {
+                action: 'delete_file',
+                filename: filename
+            }, function(response) {
+                if (response.success) {
+                    showAlert('Archivo eliminado correctamente', 'success');
+                    loadDownloads();
+                } else {
+                    showAlert(response.message || 'Error al eliminar', 'danger');
+                }
+            }).fail(function() {
+                showAlert('Error de conexión', 'danger');
+            });
+        }
+
+        // Mostrar alerta flotante
+        function showAlert(message, type) {
+            const alert = $(`
+                <div class="alert alert-${type} alert-dismissible fade show position-fixed top-0 end-0 m-3" style="z-index: 9999">
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
+                    <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'} me-2"></i>
+                    ${message}
+                </div>
+            `);
+            
+            $('body').append(alert);
+            
+            setTimeout(() => {
+                alert.alert('close');
+            }, 5000);
+        }
+
+        // Funciones auxiliares
+        function formatSize(bytes) {
+            if (!bytes) return '0 bytes';
+            if (bytes >= 1073741824) return (bytes / 1073741824).toFixed(2) + ' GB';
+            if (bytes >= 1048576) return (bytes / 1048576).toFixed(2) + ' MB';
+            if (bytes >= 1024) return (bytes / 1024).toFixed(2) + ' KB';
+            return bytes + ' bytes';
+        }
+
+        // Formato de velocidad
+        function formatSpeed(bytesPerSecond) {
+            if (bytesPerSecond >= 1048576) return (bytesPerSecond / 1048576).toFixed(2) + ' MB/s';
+            return (bytesPerSecond / 1024).toFixed(2) + ' KB/s';
+        }
+
+        function getFileIconClass(filename) {
+            const ext = filename.split('.').pop().toLowerCase();
+            const icons = {
+                'mkv': 'fas fa-file-video text-danger',
+                'mp4': 'fas fa-file-video text-danger',
+                'avi': 'fas fa-file-video text-danger',
+                'mov': 'fas fa-file-video text-danger',
+                'mp3': 'fas fa-file-audio text-primary',
+                'wav': 'fas fa-file-audio text-primary',
+                'pdf': 'fas fa-file-pdf text-danger',
+                'zip': 'fas fa-file-archive text-secondary',
+                'rar': 'fas fa-file-archive text-secondary',
+                'doc': 'fas fa-file-word text-primary',
+                'docx': 'fas fa-file-word text-primary',
+                'xls': 'fas fa-file-excel text-success',
+                'xlsx': 'fas fa-file-excel text-success',
+                'jpg': 'fas fa-file-image text-info',
+                'jpeg': 'fas fa-file-image text-info',
+                'png': 'fas fa-file-image text-info'
+            };
+            return icons[ext] || 'fas fa-file text-secondary';
+        }
+    });
+    </script>
+</body>
+</html>

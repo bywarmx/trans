@@ -1,0 +1,6 @@
+# Ignorar directorio de descargas y temporales
+File/
+download_*.info
+*.download
+.DS_Store
+.expiry.json
