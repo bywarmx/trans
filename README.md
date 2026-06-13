@@ -6,77 +6,98 @@ El sistema detecta automáticamente la mejor herramienta de descarga disponible 
 
 ---
 
-## ✨ Características Principales
+## 💾 INSTALACIÓN DEL PROYECTO MEDIANTE GIT (Método Principal)
 
-*   **Descargas Ultra-Rápidas (Turbo Mode):**
-    *   **Aria2c:** Descarga usando hasta **16 conexiones paralelas** por archivo.
-    *   **Axel:** Descarga usando hasta **10 conexiones paralelas** por archivo.
-    *   **Wget Optimizado:** Descarga estable con reintentos automáticos e infinitos si es necesario.
-*   **Gestión en Cola:** Permite ingresar múltiples URLs (una por línea) en el panel web para procesarlas de forma secuencial y automática.
-*   **Descompresión Automática posterior:** Soporta descompresión automática al terminar la descarga para formatos `.zip`, `.rar`, `.7z`, `.tar`, `.gz`, `.bz2`, `.xz`. Permite incluso especificar una contraseña para los archivos protegidos.
-*   **Gestor de Archivos Integrado:**
-    *   Visualización interactiva de los archivos descargados.
-    *   Exploración del contenido de carpetas extraídas directamente desde la interfaz.
-    *   Botón de descarga local de los archivos terminados.
-    *   Función de eliminación de archivos y directorios con confirmación.
-*   **Soporte de Cookies:** Pega tus cookies de sesión para poder descargar archivos que requieren autenticación.
-*   **Tiempo de Vida Programable (Auto-Limpieza):** Configura cuánto tiempo permanecerá un archivo en el servidor antes de ser eliminado automáticamente (en minutos, horas o días), ayudando a no saturar el almacenamiento del disco.
-*   **Interfaz Responsive Premium:** Tema oscuro elegante con barras de progreso detalladas en tiempo real (velocidad, tamaño, porcentaje e indicador de cola).
+Para instalar, configurar y mantener actualizado este script de forma óptima en tu servidor, el método recomendado es utilizar **Git**.
+
+### Paso 1: Instalar Git en tu Servidor / Sistema Operativo
+Si aún no tienes la herramienta Git instalada en tu sistema, ejecute el comando correspondiente a tu distribución:
+
+*   **En Debian / Ubuntu / Zorin OS / Linux Mint:**
+    ```bash
+    sudo apt update
+    sudo apt install -y git
+    ```
+*   **En CentOS / RHEL / Rocky Linux / AlmaLinux:**
+    ```bash
+    sudo dnf install -y git
+    ```
+*   **En Fedora:**
+    ```bash
+    sudo dnf install -y git
+    ```
+*   **En Arch Linux:**
+    ```bash
+    sudo pacman -S git
+    ```
 
 ---
 
-## 🛠️ Guía Completa de Instalación (Paso a Paso)
+### Paso 2: Clonar el Repositorio usando Git
+Una vez instalado Git, navega a la carpeta pública de tu servidor web (normalmente `/var/www/html`) y clona este repositorio en un directorio llamado `trans`:
 
-Esta guía asume que estás utilizando un sistema basado en Debian/Ubuntu (como Ubuntu Server, Zorin OS, etc.).
-
-### Paso 1: Actualizar el Sistema
-Antes de comenzar, asegúrate de que tu lista de paquetes esté al día:
 ```bash
-sudo apt update && sudo apt upgrade -y
+# 1. Navegar al directorio del servidor web
+cd /var/www/html
+
+# 2. Clonar el repositorio desde GitHub
+sudo git clone https://github.com/bywarmx/trans.git
 ```
 
-### Paso 2: Instalar Git y Dependencias de Descarga
-Instalaremos `git` para la gestión de código y control de versiones, junto a los descargadores acelerados:
+*Nota: Esto creará automáticamente una carpeta llamada `trans` (`/var/www/html/trans`) con todo el código del gestor de descargas.*
+
+---
+
+### Paso 3: Cómo Actualizar el Script en el Futuro usando Git
+Si en el futuro se suben mejoras, correcciones o actualizaciones a tu GitHub, puedes actualizar tu instalación local de forma inmediata ejecutando los siguientes comandos:
+
 ```bash
-sudo apt install -y git aria2 axel wget curl
+# 1. Navegar a la carpeta del proyecto
+cd /var/www/html/trans
+
+# 2. Traer los últimos cambios desde GitHub
+sudo git pull origin main
 ```
 
-### Paso 3: Instalar el Servidor Web (Apache) y PHP
-Instala Apache y PHP junto al módulo curl de PHP necesario para resolver los tamaños de los archivos remotos:
+---
+
+## 🛠️ Instalación de Dependencias del Servidor
+
+Para que el gestor de descargas funcione correctamente, debes instalar el servidor web Apache, PHP, y los motores de descargas paralelos/descompresión.
+
+### 1. Servidor Web y PHP (Debian/Ubuntu/Zorin OS)
+Instala Apache y los módulos necesarios de PHP (especialmente `php-curl` para leer tamaños de archivos remotos):
 ```bash
 sudo apt install -y apache2 php libapache2-mod-php php-curl
 ```
 
-### Paso 4: Instalar Herramientas de Descompresión
-Para que el gestor pueda extraer los archivos automáticamente al terminar las descargas:
+### 2. Motores de Descarga Acelerada (Crítico)
+El script requiere de las siguientes herramientas de consola para realizar las descargas de alta velocidad:
+```bash
+sudo apt install -y aria2 axel wget curl
+```
+
+### 3. Herramientas de Descompresión Automática
+Para que el gestor pueda extraer automáticamente archivos comprimidos al finalizar:
 ```bash
 sudo apt install -y unzip unrar-free p7zip-full
 ```
-*(Nota: Si deseas soporte completo para archivos RAR propietarios protegidos, puedes instalar el paquete `unrar` no libre si está habilitado en tus repositorios).*
 
 ---
 
-## 📂 Configuración del Proyecto y Permisos
+## 📂 Configuración de Permisos (Crítico)
 
-### 1. Clonar o Colocar los Archivos
-Puedes clonar este repositorio directamente en la carpeta pública del servidor web (por ejemplo, en `/var/www/html/trans`):
-```bash
-cd /var/www/html
-sudo git clone https://github.com/bywarmx/trans.git
-```
+El script PHP necesita permisos de escritura en la carpeta del proyecto para crear la carpeta de descargas (`File/`), archivos `.info` temporales de seguimiento y el archivo de metadatos `.expiry.json`.
 
-### 2. Configuración de Permisos (Crítico)
-El script PHP necesita escribir en el directorio `/var/www/html/trans` para guardar los archivos descargados en la carpeta `File/`, registrar el progreso en archivos `.info` y los metadatos de expiración en `.expiry.json`.
-
-**Opción Recomendada y Segura (Asignar propiedad al servidor web):**
+**Opción 1: Configuración Segura de Producción (Recomendada)**
 Asigna la propiedad de la carpeta al usuario del servidor web Apache (`www-data`):
 ```bash
 sudo chown -R www-data:www-data /var/www/html/trans
 sudo chmod -R 755 /var/www/html/trans
 ```
 
-**Opción Rápida (Permisos de lectura/escritura total):**
-Si estás experimentando problemas de permisos en tu entorno local o de desarrollo, puedes otorgar permisos totales (equivalente al comando original de tu configuración):
+**Opción 2: Permisos Totales (Para entornos locales o pruebas)**
+Si estás experimentando problemas de permisos en tu entorno, puedes otorgar permisos totales escribiendo:
 ```bash
 sudo chmod -R 777 /var/www/html/trans
 ```
@@ -85,26 +106,27 @@ sudo chmod -R 777 /var/www/html/trans
 
 ## ⚙️ Configuración del Servidor Web (Opcional)
 
-Si utilizas **Apache**, asegúrate de que el módulo PHP esté habilitado y reinicia el servicio:
+Si utilizas **Apache**, asegúrate de que el módulo PHP esté habilitado y reinicia el servicio para aplicar los cambios:
 ```bash
 sudo a2enmod php*
 sudo systemctl restart apache2
 ```
 
-Si decides utilizar **Nginx**, recuerda instalar `php-fpm` y configurar correctamente tu bloque `server` para pasar los archivos `.php` al socket FPM.
+Si prefieres usar **Nginx**, recuerda configurar tu bloque `server` para pasar las peticiones `.php` a tu socket de `php-fpm`.
 
 ---
 
-## 🖥️ Captura del Flujo de Trabajo
+## 🖥️ Flujo de Uso de la Interfaz Web
 
-1. Accede a tu navegador a la dirección: `http://tu-ip-o-dominio/trans/`
-2. Pega una o varias URLs de descarga directa en el cuadro de texto.
-3. Activa "Descomprimir al finalizar" si son archivos comprimidos.
-4. Define el tiempo de expiración del archivo.
-5. Haz clic en **Iniciar descarga de la cola**. El sistema se encargará del resto en segundo plano.
+1. Abre tu navegador web y entra a: `http://localhost/trans/` (o la dirección IP de tu servidor: `http://tu-ip-servidor/trans/`).
+2. Pega una o varias URLs de descarga directa (una por línea) en el cuadro de texto.
+3. Activa "Descomprimir al finalizar" e ingresa una contraseña si los archivos la requieren.
+4. Define el tiempo de expiración del archivo en el servidor.
+5. Haz clic en **Iniciar descarga de la cola**. El sistema procesará cada descarga de forma asíncrona en segundo plano usando Aria2c o Axel.
 
 ---
 
 ## 📄 Licencia
 
 Este proyecto es de código abierto y está libre para su uso y modificación. Desarrollado y optimizado por [bywarrior](https://github.com/bywarmx).
+
